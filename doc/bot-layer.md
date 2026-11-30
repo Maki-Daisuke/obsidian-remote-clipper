@@ -31,7 +31,7 @@ When `status` is `"error"`, `reason` carries a user-facing explanation of the ac
 ## Bot Implementations
 
 - **`DiscordBot`**: Encapsulates Discord-specific logic using `discord.js`.
-- **`MatrixBot`**: Encapsulates Matrix logic using `matrix-bot-sdk`, including Native Node.js bindings via Rust for decrypting End-to-End Encrypted (E2EE) rooms.
+- **`MatrixBot`**: Encapsulates Matrix logic using `@vector-im/matrix-bot-sdk` (the actively maintained Element fork), including Native Node.js bindings via Rust for decrypting End-to-End Encrypted (E2EE) rooms.
 
 Both connect to their respective services, scan for unprocessed historical messages upon startup (Stateless Recovery — see [Error Handling](error-handling.md)), and set up message listeners to trigger the [Clipping Pipeline](clipping-pipeline.md).
 

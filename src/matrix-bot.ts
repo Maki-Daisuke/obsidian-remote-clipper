@@ -1,4 +1,5 @@
-import { MatrixClient, SimpleFsStorageProvider, AutojoinRoomsMixin, RustSdkCryptoStorageProvider, RustSdkCryptoStoreType } from "matrix-bot-sdk";
+import { MatrixClient, SimpleFsStorageProvider, AutojoinRoomsMixin, RustSdkCryptoStorageProvider } from "@vector-im/matrix-bot-sdk";
+import { StoreType } from "@matrix-org/matrix-sdk-crypto-nodejs";
 import type { Bot, ProcessResult } from "./types.js";
 import os from "node:os";
 import path from "node:path";
@@ -48,7 +49,7 @@ export class MatrixBot implements Bot {
         const syncStorePath = path.join(dataDir, "matrix-bot-sync.json");
         const storage = new SimpleFsStorageProvider(syncStorePath);
         const cryptoStorePath = path.join(dataDir, "matrix-bot-crypto");
-        const cryptoStore = new RustSdkCryptoStorageProvider(cryptoStorePath, RustSdkCryptoStoreType.Sqlite);
+        const cryptoStore = new RustSdkCryptoStorageProvider(cryptoStorePath, StoreType.Sqlite);
         const client = new MatrixClient(homeserverUrl, accessToken, storage, cryptoStore);
 
         AutojoinRoomsMixin.setupOnClient(client);

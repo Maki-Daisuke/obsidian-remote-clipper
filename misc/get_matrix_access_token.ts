@@ -1,4 +1,4 @@
-import { MatrixAuth } from "matrix-bot-sdk";
+import { MatrixAuth } from "@vector-im/matrix-bot-sdk";
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { Writable } from "node:stream";

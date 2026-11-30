@@ -24,17 +24,18 @@
     "node": ">=24.0.0"
   },
   "dependencies": {
-    "defuddle": "^0.19.6",
+    "@matrix-org/matrix-sdk-crypto-nodejs": "0.7.0",
+    "@vector-im/matrix-bot-sdk": "^0.12.0",
+    "defuddle": "^0.19.13",
     "discord.js": "^14.28.1",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "linkedom": "^0.18.15",
-    "matrix-bot-sdk": "^0.8.0",
-    "playwright": "^1.64.1"
+    "playwright": "^1.65.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

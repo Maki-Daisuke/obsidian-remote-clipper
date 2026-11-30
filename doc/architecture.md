@@ -36,7 +36,7 @@ The reasoning behind this choice is captured in [Rationales](rationales.md).
 | ------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | **Runtime**        | **Node.js v24 (LTS)**                                                       | Modern, fast, and stable execution.                                              |
 | **Language**       | **TypeScript**                                                              | Type-safe development for complex DOM handling.                                  |
-| **Trigger**        | Discord.js / matrix-bot-sdk                                                 | Listens for mobile shares via chat app APIs.                                     |
+| **Trigger**        | Discord.js / @vector-im/matrix-bot-sdk                                      | Listens for mobile shares via chat app APIs.                                     |
 | **Browser Engine** | [Playwright](https://playwright.dev/)                                       | Renders the final state of web pages (SPA support).                              |
 | **Extraction**     | [Defuddle](https://github.com/kepano/defuddle)                              | Obsidian's official content extraction engine with built-in Markdown conversion. |
 | **Integration**    | [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) | Silent background writing to the Vault.                                          |
