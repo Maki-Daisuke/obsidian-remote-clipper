@@ -126,10 +126,9 @@ export class MatrixBot implements Bot {
         // (e.g., historical messages caught during initial sync)
         try {
             const myUserId = await this.client.getUserId();
-            const relations = await this.client.doRequest(
-                "GET",
-                `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/relations/${encodeURIComponent(eventId)}/m.annotation`
-            );
+            // The relations endpoint is served under /v1 (not /v3), so use the
+            // SDK helper instead of building the URL by hand.
+            const relations = await this.client.getRelationsForEvent(roomId, eventId, "m.annotation");
             const hasReacted = relations?.chunk?.some((rel: any) => rel.sender === myUserId);
             if (hasReacted) return;
         } catch (error) {
