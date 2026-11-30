@@ -126,23 +126,23 @@ export class DiscordBot implements Bot {
 
         await message.react(REACTION.processing).catch(() => { });
 
-        let hasError = false;
+        let errorMessage: string | null = null;
         let hasWarning = false;
 
         for (const url of urls) {
             try {
                 const result = await this.processURL(url);
 
-                if (result === "error") {
-                    hasError = true;
+                if (result.status === "error") {
+                    errorMessage = result.reason;
                     break;
                 }
-                if (result === "warning") {
+                if (result.status === "warning") {
                     hasWarning = true;
                 }
             } catch (error) {
                 console.error(`Error processing URL ${url}:`, error);
-                hasError = true;
+                errorMessage = error instanceof Error ? error.message : String(error);
             }
         }
 
@@ -151,12 +151,10 @@ export class DiscordBot implements Bot {
             ?.users.remove(this.client.user?.id)
             .catch(() => { });
 
-        if (hasError) {
+        if (errorMessage !== null) {
             await message.react(REACTION.error).catch(() => { });
             await message
-                .reply(
-                    `❌ Could not save to Obsidian. Please check if the service is running.`
-                )
+                .reply(`❌ Could not save to Obsidian: ${errorMessage}`)
                 .catch(() => { });
         } else if (hasWarning) {
             await message.react(REACTION.warning).catch(() => { });

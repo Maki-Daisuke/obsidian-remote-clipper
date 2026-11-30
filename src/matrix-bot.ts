@@ -137,34 +137,34 @@ export class MatrixBot implements Bot {
 
         await this.addReaction(roomId, eventId, REACTION.processing);
 
-        let hasError = false;
+        let errorMessage: string | null = null;
         let hasWarning = false;
 
         for (const url of urls) {
             try {
                 const result = await this.processURL(url);
 
-                if (result === "error") {
-                    hasError = true;
+                if (result.status === "error") {
+                    errorMessage = result.reason;
                     break;
                 }
-                if (result === "warning") {
+                if (result.status === "warning") {
                     hasWarning = true;
                 }
             } catch (error) {
                 console.error(`Error processing URL ${url}:`, error);
-                hasError = true;
+                errorMessage = error instanceof Error ? error.message : String(error);
             }
         }
 
         // Note: Matrix doesn't easily let us *remove* a reaction without knowing the reaction event ID we just sent,
         // so we just add the new state reaction.
 
-        if (hasError) {
+        if (errorMessage !== null) {
             await this.addReaction(roomId, eventId, REACTION.error);
             await this.client.sendMessage(roomId, {
                 msgtype: "m.text",
-                body: "❌ Could not save to Obsidian. Please check if the service is running."
+                body: `❌ Could not save to Obsidian: ${errorMessage}`
             });
         } else if (hasWarning) {
             await this.addReaction(roomId, eventId, REACTION.warning);

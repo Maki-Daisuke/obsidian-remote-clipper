@@ -1,5 +1,11 @@
-/** Outcome of processing a URL, used by the bot to provide feedback (reactions). */
-export type ProcessResult = "success" | "warning" | "error";
+/**
+ * Outcome of processing a URL, used by the bot to provide feedback
+ * (reactions, and a specific error message when saving failed).
+ */
+export type ProcessResult =
+    | { status: "success" }
+    | { status: "warning" }
+    | { status: "error"; reason: string };
 
 /**
  * Generic Bot interface for various chat platforms.

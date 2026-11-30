@@ -20,6 +20,26 @@ export interface ClipResult {
 }
 
 /**
+ * Maps an exception thrown during clipping or saving to a user-facing reason,
+ * so bots can report the actual cause instead of a generic message.
+ */
+function describeClipError(error: unknown): string {
+    const message = error instanceof Error ? error.message : String(error);
+
+    // Playwright cannot find the browser binary. This typically happens when
+    // another project installs a different Playwright version into the shared
+    // browser cache, removing the build this project depends on.
+    if (/Executable doesn't exist/i.test(message)) {
+        return (
+            "Failed to launch the browser: the Chromium binary is missing. " +
+            "Run `npx playwright install chromium` in the project directory to restore it."
+        );
+    }
+
+    return message;
+}
+
+/**
  * Handles web clipping page rendering, extraction, and saving to Obsidian.
  */
 export class Clipper implements AsyncDisposable {
@@ -163,7 +183,12 @@ export class Clipper implements AsyncDisposable {
         // Check Obsidian availability before clipping
         const available = await isObsidianAvailable(this.config);
         if (!available) {
-            return "error";
+            return {
+                status: "error",
+                reason:
+                    `Cannot reach the Obsidian Local REST API at ${this.config.obsidianApiUrl}. ` +
+                    `Check that Obsidian is running and the Local REST API plugin is enabled.`,
+            };
         }
 
         try {
@@ -174,10 +199,10 @@ export class Clipper implements AsyncDisposable {
 
             await saveToVault(filePath, markdown, this.config);
 
-            return clip.isError ? "warning" : "success";
+            return clip.isError ? { status: "warning" } : { status: "success" };
         } catch (error) {
             console.error(`Error during clipAndSave for ${url}:`, error);
-            return "error";
+            return { status: "error", reason: describeClipError(error) };
         }
     }
 

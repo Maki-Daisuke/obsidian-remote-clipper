@@ -16,12 +16,17 @@ To support multiple chat platforms (Discord, Matrix, etc.), the bot logic is abs
 Utilizes `Symbol.asyncDispose` (TypeScript 5.2+) for automatic resource management.
 
 ```typescript
-export type ProcessResult = "success" | "warning" | "error";
+export type ProcessResult =
+  | { status: "success" }
+  | { status: "warning" }
+  | { status: "error"; reason: string };
 
 export interface Bot extends AsyncDisposable {
   destroy(): Promise<void>;
 }
 ```
+
+When `status` is `"error"`, `reason` carries a user-facing explanation of the actual cause (e.g., Obsidian API unreachable, missing browser binary, vault save failure). Bots include this reason in the error reply instead of a generic message.
 
 ## Bot Implementations
 
